@@ -6,7 +6,7 @@ Use Case Examples:
 
 **1. Avoid strict check for .asc extension.**
 
-```
+```php
 add_filter( 'file_upload_types_strict_check', static function ( $bool, $ext ) {
 	return $ext !== 'asc';
 }, 10, 2 );
@@ -14,7 +14,7 @@ add_filter( 'file_upload_types_strict_check', static function ( $bool, $ext ) {
 
 **2. Avoid strict check for an array of extensions.**
 
-```
+```php
 add_filter( 'file_upload_types_strict_check', static function ( $bool, $ext ) {
 	return ! in_array( $ext, [ 'asc', 'woff', 'ogg', 'webp' ] );
 }, 10, 2 );
@@ -23,7 +23,7 @@ add_filter( 'file_upload_types_strict_check', static function ( $bool, $ext ) {
 
 **3. Avoid strict check for all extensions.**
 
-```
+```php
 add_filter( 'file_upload_types_strict_check', '__return_false' );
 ```
 
